@@ -8,15 +8,16 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::Duration;
 
-use compact_encoding::protomux::{CONTROL_CLOSE, CONTROL_OPEN, CONTROL_REJECT, Open};
 use compact_encoding::{Bytes, Codec, Writer, uint_len};
 use tokio::sync::{Notify, OwnedSemaphorePermit, Semaphore, mpsc, watch};
 
+pub mod control;
 pub mod frame;
 pub mod memory;
 #[cfg(feature = "secret-stream")]
 mod secret_stream;
 
+use control::{CONTROL_CLOSE, CONTROL_OPEN, CONTROL_REJECT, Open};
 use frame::{BatchWriter, Frame, Item};
 
 /// Bytes buffered for remote channels nobody has paired with yet before the
