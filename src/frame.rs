@@ -2,12 +2,12 @@
 //! control messages; type 0 on it is a batch of `(len, type ++ body)` entries
 //! where a zero length switches the channel id that later entries belong to.
 
-use compact_encoding::protomux::{
-    CONTROL_BATCH, CONTROL_CLOSE, CONTROL_OPEN, CONTROL_REJECT, ChannelRef, Open,
-};
 use compact_encoding::{Bytes, Codec, Reader, Writer, uint_len};
 
 use crate::Error;
+use crate::control::{
+    CONTROL_BATCH, CONTROL_CLOSE, CONTROL_OPEN, CONTROL_REJECT, ChannelRef, Open,
+};
 
 /// One logical message, either standalone or out of a batch.
 #[derive(Debug, Clone, PartialEq, Eq)]
